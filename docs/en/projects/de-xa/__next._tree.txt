@@ -1,0 +1,4 @@
+:HL["/_next/static/css/d8550d04587f6953.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"path","t":"oc","k":"en/projects/de-xa","s":["_not-found","_global-error","icon.png","robots.txt","sitemap.xml"]},"h":96,"c":"$Q2"}]]
+0:{"b":"T-IRh7RHVfHlhz0M7E-uw","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

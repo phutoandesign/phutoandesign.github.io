@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /api
+Disallow: /admin
+Disallow: /en/admin
+
+Sitemap: https://phutoandesign.github.io/sitemap.xml
