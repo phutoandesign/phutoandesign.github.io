@@ -167,7 +167,7 @@ export default function Studio({ d, url, p, en }: any) {
                 alt={f(x, "name")}
               />
               {x.video && (
-                <video muted loop playsInline preload="none" src={x.video} />
+                <video muted loop playsInline preload="none" src={x.hoverVideo || x.video} />
               )}
               {x.sample && <small>{t("Mẫu", "Demo")}</small>}
             </div>

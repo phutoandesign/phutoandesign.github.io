@@ -16,6 +16,7 @@ function project(
   clips: ReturnType<typeof track>[],
   gallery: string[],
   model = "",
+  hoverClip?: number,
 ) {
   return {
     id,
@@ -25,6 +26,7 @@ function project(
     thumbnail: cover >= 9 ? "/folio/" + id + ".webp" : undefined,
     image: "/folio/cover" + cover + ".webp",
     video: clips[0].src,
+    hoverVideo: clips.find((clip) => clip.n === hoverClip)?.src,
     featured: true,
     description,
     descriptionEN,
@@ -146,6 +148,7 @@ export const initial: any = {
       angles([9, 10, 11, 12]),
       ["sheet9.webp"],
       "/cau-rong.glb",
+      12,
     ),
     project(
       "thanh-pho-hoang-tan",
@@ -157,6 +160,7 @@ export const initial: any = {
       angles([13, 14, 15, 16]),
       ["sheet10.webp"],
       "/thanh-pho-hoang-tan.glb",
+      14,
     ),
   ],
   reviews: [],
