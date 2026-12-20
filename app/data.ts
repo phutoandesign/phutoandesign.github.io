@@ -40,16 +40,16 @@ function angles(ns: number[]) {
 export const initial: any = {
   profile: [
     {
-      title: "T-Gra 3D Artist | Portfolio Nguyễn Phú Toàn",
-      titleEN: "T-Gra 3D Artist | 3D design and rendering",
+      title: "T-Gra 3D Artist | Nguyễn Phú Toàn (phutoandesign)",
+      titleEN: "T-Gra 3D Artist | Nguyễn Phú Toàn (phutoandesign)",
       description:
-        "Khám phá các dự án 3D của T-Gra 3D Artist. Nhân vật, công trình và hoạt ảnh 3D của Nguyễn Phú Toàn.",
+        "Portfolio 3D của Nguyễn Phú Toàn (phutoandesign) tại T-Gra 3D Artist. Xoay mô hình Gióng Alpha, Đế Xà và Cầu Rồng 360°, xem hoạt ảnh và quá trình thiết kế.",
       descriptionEN:
-        "Explore 3D modeling, product rendering, architecture and animation by T-Gra.",
+        "Explore interactive 3D characters, architecture and animation by Nguyễn Phú Toàn (phutoandesign), the artist behind T-Gra.",
 
-      bio: "Mình là Nguyễn Phú Toàn, sinh viên ngành Thiết kế Đồ họa tại Đại học Duy Tân. Mình yêu thích thiết kế nhân vật 3D, xây dựng thế giới và kể chuyện bằng hình ảnh. Mình mong muốn được học hỏi và đóng góp nhiều hơn cho lĩnh vực game 3D.",
+      bio: "Mình là Nguyễn Phú Toàn (phutoandesign), sinh viên ngành Thiết kế Đồ họa tại Đại học Duy Tân. Mình yêu thích thiết kế nhân vật 3D, xây dựng thế giới và kể chuyện bằng hình ảnh. Mình mong muốn được học hỏi và đóng góp nhiều hơn cho lĩnh vực game 3D.",
       bioEN:
-        "I’m Nguyễn Phú Toàn, a Graphic Design student at Duy Tan University. I love creating 3D characters, building worlds and telling stories through images. I want to keep learning and contribute to the world of 3D games.",
+        "I’m Nguyễn Phú Toàn (phutoandesign), a Graphic Design student at Duy Tan University. I love creating 3D characters, building worlds and telling stories through images. I want to keep learning and contribute to the world of 3D games.",
       skills:
         "Modeling · Sculpting · Texturing · Rigging · Game engine · VFX · Lighting · Render",
       software:

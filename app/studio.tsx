@@ -160,7 +160,7 @@ export default function Studio({ d, url, p, en }: any) {
               "card " + (x.category === "Nhân vật" ? "figure" : "place")
             }
             key={x.id}
-            href={projects + "/" + x.id}
+            href={projects + "/" + x.id + "/"}
             onMouseEnter={(e) =>
               e.currentTarget
                 .querySelector("video")
@@ -218,7 +218,7 @@ export default function Studio({ d, url, p, en }: any) {
             </a>
           ))}
         </nav>
-        <a className="lang" href={(en ? "" : "/en") + url}>
+        <a className="lang" href={(en ? "" : "/en") + url + (url === "/" ? "" : "/")}>
           <Globe />
           {en ? "EN" : "VI"} <span>/ {en ? "VI" : "EN"}</span>
         </a>
@@ -281,7 +281,7 @@ export default function Studio({ d, url, p, en }: any) {
                   image={a.banner || "/giong.webp"}
                 />
               </div>
-              <a className="model-link" href={projects + "/giong-alpha"}>
+              <a className="model-link" href={projects + "/giong-alpha/"}>
                 Gióng Alpha <ArrowUpRight />
               </a>
               <a className="scroll" href="#work">
@@ -296,7 +296,7 @@ export default function Studio({ d, url, p, en }: any) {
                   {t("Dự án", "Projects")}
                   <b>.</b>
                 </h2>
-                <a href={projects}>
+                <a href={projects + "/"}>
                   {t("Tất cả dự án", "All projects")}
                   <ArrowUpRight />
                 </a>
@@ -400,7 +400,7 @@ export default function Studio({ d, url, p, en }: any) {
           </>
         ) : p ? (
           <section className={show ? "project-detail" : ""}>
-            <a href={projects}>← {names[1]}</a>
+            <a href={projects + "/"}>← {names[1]}</a>
             {show ? (
               <Showcase
                 p={p}

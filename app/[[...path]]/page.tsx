@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: any) {
       : (url === "/projects" ? (en ? "Projects | " : "Dự án | ") : "") +
         t(a, "title"),
     description = t(p || a, "description"),
-    vi = base + url,
-    eng = base + "/en" + (url === "/" ? "" : url),
+    vi = base + url + (url === "/" ? "" : "/"),
+    eng = base + "/en" + (url === "/" ? "" : url) + "/",
     canonical = en ? eng : vi;
   return {
     title,
@@ -54,7 +54,9 @@ export default async function Page({ params }: any) {
             "@context": "https://schema.org",
             "@type": data.p ? "CreativeWork" : "WebSite",
             name: data.p?.name || "T-Gra 3D Artist",
-            url: base + (data.en ? "/en" : "") + data.url,
+            alternateName: !data.p && data.url === "/" ? "phutoandesign" : undefined,
+            author: {"@type":"Person",name:"Nguyễn Phú Toàn",alternateName:"phutoandesign",url:base+"/"},
+            url: base + (data.en ? "/en" : "") + data.url + (data.url === "/" ? "" : "/"),
           }).replaceAll("<", "\\u003c"),
         }}
       />
