@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import "./prints.css";
 
@@ -20,7 +20,7 @@ const num = (n: number) => String(n).padStart(2, "0");
 
 function Mockup({ id }: { id: string }) {
   return (
-    <div className={"sample " + id}>
+    <div className={"sample print-" + id}>
       {id === "front" && (
         <div className="record">
           <img src={src("disc")} alt="" />
@@ -47,6 +47,17 @@ export default function Prints({ en }: { en: boolean }) {
   const next = en ? "Next item" : "Ấn phẩm tiếp theo",
     prev = en ? "Previous item" : "Ấn phẩm trước",
     expand = en ? "View artwork" : "Xem thiết kế";
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (dialog.current?.open || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        move(e.key === "ArrowRight" ? 1 : -1);
+      }
+    }
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, []);
   function open() {
     setZoom(false);
     dialog.current?.showModal();
@@ -55,13 +66,6 @@ export default function Prints({ en }: { en: boolean }) {
     <section
       id="prints"
       aria-label={en ? "Project collateral" : "Cụm đồ án phụ"}
-      onKeyDown={(e) => {
-        if (dialog.current?.open) return;
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-          e.preventDefault();
-          move(e.key === "ArrowRight" ? 1 : -1);
-        }
-      }}
     >
       <div className="print-title">
         <div>

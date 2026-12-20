@@ -130,12 +130,12 @@
   box-shadow: inset 0 0 1cqh #0004;
   pointer-events: none;
 }
-.front {
+.print-front {
   width: min(82cqw, 114cqh);
   transform: perspective(250cqh) rotateX(13deg) rotateY(-11deg) rotate(-6deg);
 }
-.front .product,
-.back .product {
+.print-front .product,
+.print-back .product {
   background: linear-gradient(
     135deg,
     #dadada,
@@ -152,11 +152,11 @@
     1cqh 3cqh 4cqh #0006,
     0 1cqh 1cqh #0008;
 }
-.front .product {
+.print-front .product {
   width: 66%;
   padding-left: 4.5%;
 }
-.front .product:before {
+.print-front .product:before {
   content: "";
   position: absolute;
   inset: 1% auto 1% 1%;
@@ -173,7 +173,7 @@
   transform: rotate(12deg);
 }
 .record,
-.disc .product {
+.print-disc .product {
   aspect-ratio: 1;
   background: conic-gradient(#bbb, #fafafa, #999, #dbebfa, #666, #fff, #ccc);
   border-radius: 50%;
@@ -181,13 +181,13 @@
   overflow: hidden;
 }
 .record img,
-.disc img {
+.print-disc img {
   border-radius: 50%;
   height: 100%;
   object-fit: cover;
 }
 .record:after,
-.disc i {
+.print-disc i {
   border-radius: 50%;
   background:
     radial-gradient(
@@ -200,37 +200,37 @@
     ),
     conic-gradient(#fff0, #fff3, #fff0 30%, #fff0 55%, #fff2, #fff0 85%);
 }
-.back,
-.disc {
+.print-back,
+.print-disc {
   width: min(74cqw, 77cqh);
   transform: perspective(250cqh) rotateX(16deg) rotateZ(9deg);
 }
-.poster {
+.print-poster {
   width: min(68cqw, 55cqh);
   transform: perspective(200cqh) rotateY(-8deg);
 }
-.poster .product,
-.banner .product,
-.board .product {
+.print-poster .product,
+.print-banner .product,
+.print-board .product {
   border: 1.35cqh ridge #332a27;
   box-shadow:
     1.2cqh 1.5cqh 2cqh #0006,
     0.4cqh 0.5cqh #201a17;
 }
-.board .product {
+.print-board .product {
   border: 0.45cqh solid #eee;
 }
-.desktop {
+.print-desktop {
   width: min(73cqw, 126cqh);
   transform: translateY(-5%) perspective(220cqh) rotateY(-6deg);
 }
-.desktop .product {
+.print-desktop .product {
   padding: 1.7% 1.5% 3%;
   background: #151515;
   border-radius: 2.5% 2.5% 0 0;
   border: 2px solid #555;
 }
-.desktop:after {
+.print-desktop:after {
   content: "";
   position: absolute;
   top: 100%;
@@ -240,7 +240,7 @@
   clip-path: polygon(8% 0, 92% 0, 100% 86%, 99% 98%, 1% 98%, 0 86%);
   background: linear-gradient(#59595c, #aaa 80%, #eee 82%, #333 96%), #aaa;
 }
-.desktop:before {
+.print-desktop:before {
   content: "";
   position: absolute;
   top: 101%;
@@ -249,18 +249,18 @@
   height: 13%;
   box-shadow: 0 1cqh 2cqh #0009;
 }
-.pad {
+.print-pad {
   width: min(80cqw, 155cqh);
   transform: perspective(190cqh) rotateX(34deg) rotateZ(-10deg);
 }
-.pad .product {
+.print-pad .product {
   border-radius: 3% / 7%;
   overflow: hidden;
   box-shadow:
     0 0.9cqh #141414,
     0 2cqh 2cqh #0005;
 }
-.pad img {
+.print-pad img {
   transform: scale(1.015);
 }
 .mouse {
@@ -285,16 +285,16 @@
   border-radius: 35%;
   box-shadow: 0 -2cqh #151515;
 }
-.giong,
-.dexa {
+.print-giong,
+.print-dexa {
   width: min(65cqw, 54cqh);
   transform: rotate(-7deg);
 }
-.dexa {
+.print-dexa {
   transform: rotate(7deg);
 }
-.giong:before,
-.dexa:before {
+.print-giong:before,
+.print-dexa:before {
   content: "";
   position: absolute;
   inset: 0;
@@ -302,7 +302,7 @@
   transform: rotate(11deg);
   box-shadow: 0 1cqh 2cqh #0004;
 }
-.dexa:before {
+.print-dexa:before {
   transform: rotate(-11deg);
 }
 .print-info > div {
@@ -416,8 +416,8 @@ body:has(#prints dialog[open]) {
   .print-info em {
     font-size: 12px;
   }
-  .poster .product,
-  .banner .product {
+  .print-poster .product,
+  .print-banner .product {
     border-width: 5px;
   }
   #prints p {
