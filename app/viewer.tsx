@@ -214,7 +214,7 @@ export default function Viewer({
   const rider = src === "/giong.glb";
   let [mode, M] = useState(0),
     [warm, W] = useState(false),
-    [bg, B] = useState("#181818"),
+    [bg, B] = useState(""),
     [full, F] = useState(false),
     [auto, A] = useState(false),
     [play, P] = useState(true),
@@ -237,7 +237,7 @@ export default function Viewer({
   return (
     <div
       className={"viewer " + (full ? "full " : "") + (hero ? "compact" : "")}
-      style={{ background: hero && !full ? "transparent" : bg }}
+      style={{ background: hero && !full ? "transparent" : bg || undefined }}
     >
       {(!ready || !ok) && fallback}
       {ok && (
@@ -322,7 +322,7 @@ export default function Viewer({
                 <input
                   aria-label="Background"
                   type="color"
-                  value={bg}
+                  value={bg || "#f3f2ef"}
                   onChange={(e) => B(e.target.value)}
                 />
                 {src !== "orbit" && !views[src] && (

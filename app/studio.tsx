@@ -320,17 +320,18 @@ export default function Studio({ d, url, p, en }: any) {
               )}
             </section>
             {m && (
-              <section id="viewer">
+              <section id="viewer" data-project={m.id}>
                 <small className="index-label">02 / Interactive</small>
                 <h2>
                   {names[2]}
                   <b>.</b>
                 </h2>
-                <div className="line">
+                <div className="line filters" role="group" aria-label={names[2]}>
                   {models.map((v: any, i: number) => (
                     <button
                       key={i}
                       className={i === model ? "active" : ""}
+                      aria-pressed={i === model}
                       onClick={() => M(i)}
                     >
                       {f(v, "name")} {v.sample && t("· Mẫu", "· Demo")}
@@ -399,7 +400,7 @@ export default function Studio({ d, url, p, en }: any) {
             )}
           </>
         ) : p ? (
-          <section className={show ? "project-detail" : ""}>
+          <section className={show ? "project-detail" : ""} data-project={p.id}>
             <a href={projects + "/"}>← {names[1]}</a>
             {show ? (
               <Showcase
