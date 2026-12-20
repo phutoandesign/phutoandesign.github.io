@@ -55,6 +55,8 @@ export const initial: any = {
       software:
         "Substance 3D Painter · Marmoset Toolbag · Unity · ZBrush · Blender · Maya · RizomUV · Unreal Engine",
 
+      Zalo: "0822702356",
+      Facebook: "https://www.facebook.com/high.du.7",
       Email: "phutoandesign@gmail.com",
       Behance: "https://behance.net/toannguyenphu",
       avatar: "/toan.webp",

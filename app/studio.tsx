@@ -1,4 +1,5 @@
 "use client";
+import { Software, ContactIcon } from "./profile";
 import { Showcase, hasShowcase } from "./showcase";
 import { useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
@@ -94,17 +95,13 @@ export default function Studio({ d, url, p, en }: any) {
     projects = root + "/projects",
     models = d.projects.filter((x: any) => x.model),
     m = models[model],
+    zalo = "https://zalo.me/" + a.Zalo,
     contact = [
-      "Email",
-      "Phone",
-      "Zalo",
-      "Messenger",
-      "Instagram",
-      "Behance",
-      "ArtStation",
-      "TikTok",
-      "YouTube",
-    ].filter((k) => a[k]),
+      ["Email", "mailto:" + a.Email, a.Email],
+      ["Behance", a.Behance, a.Behance.replace(/^https?:\/\//, "")],
+      ["Facebook", a.Facebook, "Facebook"],
+      ["Zalo", zalo, "Zalo · " + a.Zalo],
+    ],
     nav = [
       home,
       projects,
@@ -126,20 +123,10 @@ export default function Studio({ d, url, p, en }: any) {
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, []);
-  function book(_label = "", _service = "", cls = "primary") {
+  function message(cls = "primary") {
     return (
-      <a
-        className={cls}
-        href={
-          "mailto:" +
-          a.Email +
-          "?subject=" +
-          encodeURIComponent(
-            "T-Gra 3D Artist" + (p ? " / " + f(p, "name") : ""),
-          )
-        }
-      >
-        {t("Gửi email", "Email me")} <ArrowUpRight />
+      <a className={cls} href={zalo} target="_blank" rel="noopener noreferrer">
+        {t("Gửi tin nhắn", "Send message")} <ArrowUpRight />
       </a>
     );
   }
@@ -222,7 +209,7 @@ export default function Studio({ d, url, p, en }: any) {
           <Globe />
           {en ? "EN" : "VI"} <span>/ {en ? "VI" : "EN"}</span>
         </a>
-        {book()}
+        {message()}
         <button className="menu" aria-label="Menu" onClick={() => U(!menu)}>
           {menu ? <X /> : <Menu />}
         </button>
@@ -267,7 +254,7 @@ export default function Studio({ d, url, p, en }: any) {
                     {t("Khám phá dự án", "Explore projects")}
                     <ArrowDown />
                   </a>
-                  {book("", "", "outline")}
+                  {message("outline")}
                 </div>
               </motion.div>
               <div className="art">
@@ -363,7 +350,6 @@ export default function Studio({ d, url, p, en }: any) {
                   "bio",
                   "story",
                   "skills",
-                  "software",
                   "experience",
                   "achievements",
                   "clients",
@@ -371,13 +357,7 @@ export default function Studio({ d, url, p, en }: any) {
                   (k) =>
                     f(a, k) && (
                       <div key={k}>
-                        {(k === "skills" || k === "software") && (
-                          <h3>
-                            {k === "skills"
-                              ? t("Kỹ năng", "Skills")
-                              : t("Phần mềm", "Software")}
-                          </h3>
-                        )}
+                        {k === "skills" && <h3>{t("Kỹ năng", "Skills")}</h3>}
                         <p>{f(a, k)}</p>
                       </div>
                     ),
@@ -388,6 +368,7 @@ export default function Studio({ d, url, p, en }: any) {
                   </a>
                 )}
               </div>
+              <Software title={t("Phần mềm", "Software")} names={a.software} />
             </section>
             {d.reviews.length > 0 && (
               <section>
@@ -436,7 +417,7 @@ export default function Studio({ d, url, p, en }: any) {
               {f(p, "process")} {p.software} {f(p, "duration")}
             </p>
             <div className="line">
-              {book("")}
+              {message()}
               <button
                 className="outline"
                 onClick={async () => {
@@ -541,15 +522,13 @@ export default function Studio({ d, url, p, en }: any) {
       </main>
       <footer id="contact">
         <h2>{t("Bạn có ý tưởng mới?", "Have a project in mind?")}</h2>
-        <div className="line">
-          {contact.map((k) => (
-            <a
-              key={k}
-              href={
-                (k === "Email" ? "mailto:" : k === "Phone" ? "tel:" : "") + a[k]
-              }
-            >
-              {a[k].replace(/^https?:\/\//, "")} ↗
+        <div className="line contact-links">
+          {contact.map(([name, href, label]) => (
+            <a key={name} href={href} target={name === "Email" ? undefined : "_blank"}
+              rel="noopener noreferrer">
+              <ContactIcon name={name} />
+              <span>{label}</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           ))}
         </div>

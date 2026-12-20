@@ -1,4 +1,4 @@
-:HL["/_next/static/css/49e1ee3da4876b86.css","style"]
+:HL["/_next/static/css/d6afd975c8abdca6.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"path","t":"oc","k":"en/projects/de-xa","s":["_not-found","_global-error","icon.png","robots.txt","sitemap.xml"]},"h":96,"c":"$Q2"}]]
-0:{"b":"P7lHoEe3jfRIRici0m_2x","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"vbWjKNQHJhZOGVtA2JWA9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
