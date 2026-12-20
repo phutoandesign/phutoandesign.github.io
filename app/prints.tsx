@@ -23,11 +23,11 @@ function Mockup({ id }: { id: string }) {
     <div className={"sample print-" + id}>
       {id === "front" && (
         <div className="record">
-          <img src={src("disc")} alt="" />
+          <img loading="lazy" src={src("disc")} alt="" />
         </div>
       )}
       <div className="product">
-        <img src={src(id)} alt="" />
+        <img loading="lazy" src={src(id)} alt="" />
         <i />
       </div>
       {id === "pad" && <div className="mouse" />}
@@ -35,7 +35,8 @@ function Mockup({ id }: { id: string }) {
   );
 }
 
-export default function Prints({ en }: { en: boolean }) {
+export default function Prints({ en, embedded = false }: { en: boolean; embedded?: boolean }) {
+  const Heading = embedded ? "h2" : "h1";
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -49,6 +50,7 @@ export default function Prints({ en }: { en: boolean }) {
     expand = en ? "View artwork" : "Xem thiết kế";
   useEffect(() => {
     function key(e: KeyboardEvent) {
+      if (embedded && !dialog.current?.closest("section")?.contains(document.activeElement)) return;
       if (dialog.current?.open || e.altKey || e.ctrlKey || e.metaKey) return;
       if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
         e.preventDefault();
@@ -57,7 +59,7 @@ export default function Prints({ en }: { en: boolean }) {
     }
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, []);
+  }, [embedded]);
   function open() {
     setZoom(false);
     dialog.current?.showModal();
@@ -69,13 +71,13 @@ export default function Prints({ en }: { en: boolean }) {
     >
       <div className="print-title">
         <div>
-          <small>
-            Gióng Alpha &nbsp; / &nbsp; {en ? "The Return" : "Ngày trở về"}
+          <small className={embedded ? "index-label" : undefined}>
+            {embedded ? "03 / Gióng Alpha" : en ? "Gióng Alpha / The Return" : "Gióng Alpha / Ngày trở về"}
           </small>
-          <h1>
+          <Heading>
             {en ? "Project collateral" : "Cụm đồ án phụ"}
             <b>.</b>
-          </h1>
+          </Heading>
         </div>
         <div className="print-arrows">
           <button aria-label={prev} onClick={() => move(-1)}>

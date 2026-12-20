@@ -107,7 +107,7 @@ export default function Studio({ d, url, p, en }: any) {
       home,
       projects,
       home + "#viewer",
-      root + "/cum-do-an-phu/",
+      url === "/" ? "#prints" : root + "/cum-do-an-phu/",
       home + "#about",
       home + "#contact",
     ],
@@ -338,6 +338,7 @@ export default function Studio({ d, url, p, en }: any) {
                 <p>{m && f(m, "description")}</p>
               </section>
             )}
+            <Prints en={en} embedded />
             <section id="about" className="split">
               <img
                 loading="lazy"

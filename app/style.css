@@ -1367,6 +1367,9 @@ body:has(.zoom) {
   }
 }
 
+#viewer:not(.hero) .viewer {
+  grid-template-columns: minmax(0, 1fr);
+}
 .showcase .viewer,
 #viewer:not(.hero) .viewer {
   display: grid;

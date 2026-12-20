@@ -1,5 +1,5 @@
-:HL["/_next/static/css/e98b095d72b4d68e.css","style"]
-:HL["/_next/static/css/804401626f529904.css","style"]
+:HL["/_next/static/css/f5c21e13afde4267.css","style"]
+:HL["/_next/static/css/80f2467390d8c69f.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"path","t":"oc","k":"projects/ngua-mecha","s":["_not-found","_global-error","icon.png","robots.txt","sitemap.xml"]},"h":96,"c":"$Q2"}]]
-0:{"b":"AeXpZ4qvgikzOew51woTh","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"RD7HxshFdkYFLaGwFuii6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

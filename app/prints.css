@@ -15,7 +15,7 @@
   align-items: center;
   justify-content: space-between;
 }
-#prints h1 {
+#prints :is(h1, h2) {
   font-size: clamp(30px, 4vw, 90px);
   margin: 12px 0 0;
 }
@@ -385,7 +385,7 @@ body:has(#prints dialog[open]) {
   }
 }
 @media (max-width: 760px) {
-  #prints h1 {
+  #prints :is(h1, h2) {
     font-size: clamp(21px, 5.6vw, 36px);
   }
   #prints small {
