@@ -163,7 +163,7 @@ export default function Studio({ d, url, p, en }: any) {
             <div>
               <img
                 loading="lazy"
-                src={x.image || "/4.webp"}
+                src={x.thumbnail || x.image || "/4.webp"}
                 alt={f(x, "name")}
               />
               {x.video && (

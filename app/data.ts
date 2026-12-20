@@ -22,6 +22,7 @@ function project(
     name,
     nameEN,
     category: cats[+(cover >= 9)],
+    thumbnail: cover >= 9 ? "/folio/" + id + ".webp" : undefined,
     image: "/folio/cover" + cover + ".webp",
     video: clips[0].src,
     featured: true,

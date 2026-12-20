@@ -950,6 +950,10 @@ summary {
   height: auto;
   aspect-ratio: 16/10;
 }
+.card.place img {
+  object-fit: contain;
+  padding: 3%;
+}
 .card.figure img,
 .card.figure video {
   object-fit: contain;
