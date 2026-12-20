@@ -5,6 +5,7 @@ export function generateStaticParams() {
   return [
     [],
     ["projects"],
+    ["cum-do-an-phu"],
     ...initial.projects.map((p: any) => ["projects", p.id]),
   ].flatMap((path) => [{ path }, { path: ["en", ...path] }]);
 }
@@ -14,18 +15,18 @@ async function get(params: any) {
     url = "/" + path.slice(+en).join("/"),
     d = published(initial),
     p = d.projects.find((a: any) => url === "/projects/" + a.id);
-  if (!p && !["/", "/projects"].includes(url)) notFound();
+  if (!p && !["/", "/projects", "/cum-do-an-phu"].includes(url)) notFound();
   return { url, d, p, en };
 }
 export async function generateMetadata({ params }: any) {
   let { url, d, p, en } = await get(params),
     a = d.profile[0],
     t = (o: any, k: string) => (en && o[k + "EN"]) || o[k],
-    title = p
+    title = url === "/cum-do-an-phu" ? (en ? "Project collateral" : "Cụm đồ án phụ") + " | Gióng Alpha · T-Gra" : p
       ? t(p, "name") + " | T-Gra"
       : (url === "/projects" ? (en ? "Projects | " : "Dự án | ") : "") +
         t(a, "title"),
-    description = t(p || a, "description"),
+    description = url === "/cum-do-an-phu" ? (en ? "Gióng Alpha print and digital collection, including CD packaging, poster and character sheets." : "Bộ ấn phẩm Gióng Alpha gồm thiết kế đĩa CD, poster, banner, lót chuột và hồ sơ nhân vật.") : t(p || a, "description"),
     vi = base + url + (url === "/" ? "" : "/"),
     eng = base + "/en" + (url === "/" ? "" : url) + "/",
     canonical = en ? eng : vi;
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: any) {
       title,
       description,
       url: canonical,
-      images: [new URL(p?.image || a.banner || "/giong.webp", base).href],
+      images: [new URL(url === "/cum-do-an-phu" ? "/prints/front.webp" : p?.image || a.banner || "/giong.webp", base).href],
     },
   };
 }

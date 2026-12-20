@@ -1,4 +1,5 @@
 "use client";
+import Prints from "./prints";
 import { Software, ContactIcon } from "./profile";
 import { Showcase, hasShowcase } from "./showcase";
 import { useState, useEffect, useRef } from "react";
@@ -106,12 +107,13 @@ export default function Studio({ d, url, p, en }: any) {
       home,
       projects,
       home + "#viewer",
+      root + "/cum-do-an-phu/",
       home + "#about",
       home + "#contact",
     ],
     names = t(
-      "Trang chủ|Dự án|Mô hình 3D|Giới thiệu|Liên hệ",
-      "Home|Projects|3D viewer|About|Contact",
+      "Trang chủ|Dự án|Mô hình 3D|Cụm đồ án phụ|Giới thiệu|Liên hệ",
+      "Home|Projects|3D viewer|Collateral|About|Contact",
     ).split("|");
   useEffect(() => {
     function esc(e: any) {
@@ -196,7 +198,7 @@ export default function Studio({ d, url, p, en }: any) {
         <nav className={menu ? "show" : ""}>
           {nav.map((x, i) => (
             <a
-              className={i === (url === "/" ? 0 : 1) ? "active" : ""}
+              className={i === (url === "/" ? 0 : url === "/cum-do-an-phu" ? 3 : 1) ? "active" : ""}
               key={x}
               href={x}
               onClick={() => U(false)}
@@ -215,7 +217,7 @@ export default function Studio({ d, url, p, en }: any) {
         </button>
       </header>
       <main>
-        {url === "/" ? (
+        {url === "/cum-do-an-phu" ? <Prints en={en}/> : url === "/" ? (
           <>
             <section
               className="hero"
