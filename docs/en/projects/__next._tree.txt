@@ -1,4 +1,4 @@
-:HL["/_next/static/css/d6afd975c8abdca6.css","style"]
+:HL["/_next/static/css/86a9db6548bd3d7f.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"path","t":"oc","k":"en/projects","s":["_not-found","_global-error","icon.png","robots.txt","sitemap.xml"]},"h":96,"c":"$Q2"}]]
-0:{"b":"vbWjKNQHJhZOGVtA2JWA9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"j1cIur4iRt9zD9y5utfxq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

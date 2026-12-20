@@ -1485,7 +1485,7 @@ main > section.project-detail::after, #work::after {
 }
 .software li svg {
   width: clamp(52px, 4.2vw, 78px);
-  aspect-ratio: 1;
+  height: clamp(52px, 4.2vw, 78px);
   mix-blend-mode: multiply;
 }
 footer .contact-links { gap: 1rem 2.5vw; }
