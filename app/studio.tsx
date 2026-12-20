@@ -247,7 +247,7 @@ export default function Studio({ d, url, p, en }: any) {
                 </h1>
                 <p>
                   {t(
-                    "Thiết kế nhân vật, công trình và thế giới 3D cho game.",
+                    "Kiến tạo thế giới, thổi hồn nhân vật.",
                     "Character design, architecture and 3D worlds for games.",
                   )}
                 </p>
